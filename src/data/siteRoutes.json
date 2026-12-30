@@ -1,0 +1,313 @@
+{
+    "siteOrigin":  "https://www.garagefixcare.in",
+    "protectedPaths":  [
+                           "/pricing",
+                           "/blog",
+                           "/best-bike-service-sector-56-gurugram",
+                           "/best-bike-service-paharganj",
+                           "/best-bike-service-defence-colony",
+                           "/best-bike-service-sikanderpur-ghosi",
+                           "/",
+                           "/best-bike-service-delhi",
+                           "/best-bike-service-indirapuram",
+                           "/book",
+                           "/best-car-service-gurgaon",
+                           "/best-bike-service-karol-bagh",
+                           "/best-bike-service-palam",
+                           "/best-bike-service-delhi-cantt",
+                           "/best-bike-service-new-delhi",
+                           "/best-car-service-faridabad",
+                           "/best-bike-service-ghaziabad",
+                           "/best-bike-service-vaishali",
+                           "/contact",
+                           "/best-bike-service-greater-noida-west",
+                           "/best-bike-service-connaught-place",
+                           "/car",
+                           "/best-bike-service-uttam-nagar",
+                           "/best-bike-service-greater-kailash",
+                           "/best-bike-service-chanakyapuri",
+                           "/best-bike-service-kashmere-gate",
+                           "/best-bike-service-rohini",
+                           "/best-bike-service-sushant-lok-phase-1",
+                           "/services",
+                           "/best-bike-service-udyog-vihar",
+                           "/best-car-service-noida"
+                       ],
+    "staticRoutes":  [
+                         {
+                             "path":  "/",
+                             "component":  "Home",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/car",
+                             "component":  "Car",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/best-bike-service-noida",
+                             "component":  "BestBikeServiceNoida",
+                             "protected":  false
+                         },
+                         {
+                             "path":  "/best-bike-service-delhi",
+                             "component":  "BestBikeServiceDelhi",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/best-bike-service-gurgaon",
+                             "component":  "BestBikeServiceGurgaon",
+                             "protected":  false
+                         },
+                         {
+                             "path":  "/best-bike-service-ghaziabad",
+                             "component":  "BestBikeServiceGhaziabad",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/best-bike-service-dwarka",
+                             "component":  "BestBikeServiceDwarka",
+                             "protected":  false
+                         },
+                         {
+                             "path":  "/best-bike-service-greater-kailash",
+                             "component":  "BestBikeServiceGreaterKailash",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/best-bike-service-defence-colony",
+                             "component":  "BestBikeServiceDefenceColony",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/best-bike-service-hauz-khas",
+                             "component":  "BestBikeServiceHauzKhas",
+                             "protected":  false
+                         },
+                         {
+                             "path":  "/best-bike-service-saket",
+                             "component":  "BestBikeServiceSaket",
+                             "protected":  false
+                         },
+                         {
+                             "path":  "/best-bike-service-connaught-place",
+                             "component":  "BestBikeServiceConnaughtPlace",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/best-bike-service-uttam-nagar",
+                             "component":  "BestBikeServiceUttamNagar",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/best-bike-service-new-delhi",
+                             "component":  "BestBikeServiceNewDelhi",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/best-bike-service-chanakyapuri",
+                             "component":  "BestBikeServiceChanakyapuri",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/best-bike-service-paharganj",
+                             "component":  "BestBikeServicePaharganj",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/best-bike-service-palam",
+                             "component":  "BestBikeServicePalam",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/best-bike-service-delhi-cantt",
+                             "component":  "BestBikeServiceDelhiCantt",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/best-bike-service-udyog-vihar",
+                             "component":  "BestBikeServiceUdyogVihar",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/best-bike-service-sushant-lok-phase-1",
+                             "component":  "BestBikeServiceSushantLokPhase1",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/best-bike-service-sector-56-gurugram",
+                             "component":  "BestBikeServiceSector56Gurugram",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/best-bike-service-sikanderpur-ghosi",
+                             "component":  "BestBikeServiceSikanderpurGhosi",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/best-bike-service-indirapuram",
+                             "component":  "BestBikeServiceIndirapuram",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/best-bike-service-vaishali",
+                             "component":  "BestBikeServiceVaishali",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/best-bike-service-greater-noida-west",
+                             "component":  "BestBikeServiceGreaterNoidaWest",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/best-bike-service-burari",
+                             "component":  "BestBikeServiceBurari",
+                             "protected":  false
+                         },
+                         {
+                             "path":  "/best-bike-service-chhatarpur",
+                             "component":  "BestBikeServiceChhatarpur",
+                             "protected":  false
+                         },
+                         {
+                             "path":  "/best-bike-service-karol-bagh",
+                             "component":  "BestBikeServiceKarolBagh",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/best-bike-service-kashmere-gate",
+                             "component":  "BestBikeServiceKashmereGate",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/best-bike-service-lajpat-nagar",
+                             "component":  "BestBikeServiceLajpatNagar",
+                             "protected":  false
+                         },
+                         {
+                             "path":  "/best-bike-service-mahipalpur",
+                             "component":  "BestBikeServiceMahipalpur",
+                             "protected":  false
+                         },
+                         {
+                             "path":  "/best-bike-service-malviya-nagar",
+                             "component":  "BestBikeServiceMalviyaNagar",
+                             "protected":  false
+                         },
+                         {
+                             "path":  "/best-bike-service-mandi-house",
+                             "component":  "BestBikeServiceMandiHouse",
+                             "protected":  false
+                         },
+                         {
+                             "path":  "/best-bike-service-nsp",
+                             "component":  "BestBikeServiceNSP",
+                             "protected":  false
+                         },
+                         {
+                             "path":  "/best-bike-service-new-friends-colony",
+                             "component":  "BestBikeServiceNewFriendsColony",
+                             "protected":  false
+                         },
+                         {
+                             "path":  "/best-bike-service-panchsheel-park",
+                             "component":  "BestBikeServicePanchsheelPark",
+                             "protected":  false
+                         },
+                         {
+                             "path":  "/best-bike-service-pitampura",
+                             "component":  "BestBikeServicePitampura",
+                             "protected":  false
+                         },
+                         {
+                             "path":  "/best-bike-service-rama-krishna-puram",
+                             "component":  "BestBikeServiceRamaKrishnaPuram",
+                             "protected":  false
+                         },
+                         {
+                             "path":  "/best-bike-service-rohini",
+                             "component":  "BestBikeServiceRohini",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/best-bike-service-sarojini-nagar",
+                             "component":  "BestBikeServiceSarojiniNagar",
+                             "protected":  false
+                         },
+                         {
+                             "path":  "/best-bike-service-vasant-vihar",
+                             "component":  "BestBikeServiceVasantVihar",
+                             "protected":  false
+                         },
+                         {
+                             "path":  "/best-bike-service-dhaula-kuan",
+                             "component":  "BestBikeServiceDhaulaKuan",
+                             "protected":  false
+                         },
+                         {
+                             "path":  "/best-bike-service-moti-bagh",
+                             "component":  "BestBikeServiceMotiBagh",
+                             "protected":  false
+                         },
+                         {
+                             "path":  "/best-car-service-noida",
+                             "component":  "BestCarServiceNoida",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/best-car-service-delhi",
+                             "component":  "BestCarServiceDelhi",
+                             "protected":  false
+                         },
+                         {
+                             "path":  "/best-car-service-gurgaon",
+                             "component":  "BestCarServiceGurgaon",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/best-car-service-ghaziabad",
+                             "component":  "BestCarServiceGhaziabad",
+                             "protected":  false
+                         },
+                         {
+                             "path":  "/services",
+                             "component":  "Services",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/pricing",
+                             "component":  "Pricing",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/contact",
+                             "component":  "Contact",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/book",
+                             "component":  "BookService",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/blog",
+                             "component":  "Blog",
+                             "protected":  true
+                         },
+                         {
+                             "path":  "/bike-service",
+                             "component":  "VehicleCategoryLandingPage",
+                             "protected":  false
+                         },
+                         {
+                             "path":  "/scooty-service",
+                             "component":  "VehicleCategoryLandingPage",
+                             "protected":  false
+                         },
+                         {
+                             "path":  "/best-car-service-faridabad",
+                             "component":  "BestCarServiceFaridabad",
+                             "protected":  true
+                         }
+                     ]
+}
