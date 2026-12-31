@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --font-display: "Source Sans Pro", Arial, sans-serif;
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-body: "Source Sans Pro", Arial, sans-serif;
   --gfc-paper: #f8fafc;
   --gfc-paper-raised: #ffffff;
@@ -638,7 +638,7 @@ html, body {
    Gold is a restrained text/border accent, not a third surface.
    ========================================================= */
 :root {
-  --font-display: "Source Sans Pro", Arial, sans-serif;
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-body: "Source Sans Pro", Arial, sans-serif;
   --gfc-cream: #f8fafc;
   --gfc-cream-card: #ffffff;
@@ -1907,7 +1907,10 @@ html, body {
 .gfc-site .gfc-price-section .gfc-model-price-book svg { color: #ffffff !important; opacity: 1 !important; }
 .gfc-site .gfc-price-section .gfc-model-price-book:hover { color: #ffffff !important; background: #105e39 !important; }
 .gfc-site .gfc-price-section .gfc-model-price-book:focus-visible { outline: 3px solid #ffb157; outline-offset: 3px; }
-/* Shared readable typography. Colors and component layouts remain unchanged. */
+/* Shared editorial typography: Instrument Serif for display/headings,
+   Source Sans Pro for body copy, navigation, UI labels, forms and prices.
+   Instrument Serif ships at weight 400 only — avoid faux bolding so
+   its high-contrast thin strokes remain crisp across desktop and mobile. */
 .gfc-site {
   font-family: var(--font-body);
   font-size: 16px;
@@ -1917,23 +1920,126 @@ html, body {
 }
 .gfc-site h1,
 .gfc-site h2,
-.gfc-site h3 {
+.gfc-site .gfc-directory-heading,
+.gfc-site .gfc-article-title {
   font-family: var(--font-display) !important;
-  font-weight: 600 !important;
-  line-height: 1.2;
-  letter-spacing: -0.012em;
+  font-weight: 400 !important;
+  font-style: normal;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  font-optical-sizing: auto;
+  text-wrap: balance;
 }
-.gfc-site h4 { font-family: var(--font-display) !important; font-weight: 600 !important; line-height: 1.3; }
-.gfc-site .gfc-navbar a,
-.gfc-site .gfc-navbar button,
-.gfc-site button { font-family: var(--font-body) !important; font-weight: 600; }
-.gfc-site .gfc-tier-price,
-.gfc-site .gfc-model-price-amount { font-family: var(--font-display) !important; font-weight: 700 !important; }
-.gfc-site .gfc-tier-price span,
-.gfc-site .gfc-model-price-amount span { font-weight: 500 !important; }
-/* Source Sans Pro hierarchy: keep existing font sizes and layout intact. */
+.gfc-site h3,
+.gfc-site h4 {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  line-height: 1.18;
+  letter-spacing: -0.008em;
+}
+/* Hero display headlines: refined editorial contrast and balanced sizing. */
+.gfc-site h1,
 .gfc-site .gfc-model-hero-copy h1,
 .gfc-site .gfc-directory-hero h1,
-.gfc-site .gfc-pricing-intro h1 { font-weight: 700 !important; }
+.gfc-site .gfc-pricing-intro h1 {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+.gfc-site .gfc-main-shell section:first-of-type h1 {
+  font-size: clamp(2rem, 5.2vw, 3.65rem);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+}
+.gfc-site .gfc-model-hero-copy h1,
+.gfc-site .gfc-directory-hero h1,
+.gfc-site .gfc-pricing-intro h1 {
+  font-size: clamp(2.35rem, 5.4vw, 4.1rem);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+}
+/* Section titles: subtle editorial presence without breaking layout rhythm. */
+.gfc-site h2 {
+  font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+.gfc-site .gfc-model-price-summary h2 {
+  font-size: clamp(1.5rem, 2.3vw, 1.85rem);
+  line-height: 1.15;
+}
+/* Preserve crisp sans-serif readability for small UI headings, card labels,
+   navigation, buttons, forms, technical details and numeric pricing. */
+.gfc-site h3.text-xs,
+.gfc-site h3.text-sm,
+.gfc-site h3.text-base,
+.gfc-site h4.text-xs,
+.gfc-site h4.text-sm,
+.gfc-site .gfc-review-card h3,
+.gfc-site .gfc-review-marquee-track .gfc-review-card h3,
+.gfc-site .gfc-home-blog-card h3,
+.gfc-site .gfc-home-benefits-section h3,
+.gfc-site footer h3,
+.gfc-site .gfc-navbar a,
+.gfc-site .gfc-navbar button,
+.gfc-site button,
+.gfc-site input,
+.gfc-site select,
+.gfc-site textarea,
 .gfc-site .gfc-tier-price,
-.gfc-site .gfc-model-price-amount { font-family: var(--font-display) !important; font-weight: 700 !important; }
+.gfc-site .gfc-model-price-amount,
+.gfc-site .gfc-model-steps > div > b,
+.gfc-site .gfc-model-directory-card b,
+.gfc-site .gfc-city-trust-strip b,
+.gfc-site .gfc-vehicle-directory .gfc-category-model-link b {
+  font-family: var(--font-body) !important;
+}
+.gfc-site h3.text-xs,
+.gfc-site h3.text-sm,
+.gfc-site h3.text-base,
+.gfc-site h4.text-xs,
+.gfc-site h4.text-sm,
+.gfc-site .gfc-home-benefits-section h3,
+.gfc-site .gfc-home-blog-card h3,
+.gfc-site footer h3 {
+  font-weight: 700 !important;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.gfc-site .gfc-review-card h3,
+.gfc-site .gfc-review-marquee-track .gfc-review-card h3 {
+  font-weight: 700 !important;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+.gfc-site .gfc-navbar a,
+.gfc-site .gfc-navbar button,
+.gfc-site button {
+  font-weight: 600;
+}
+.gfc-site .gfc-tier-price,
+.gfc-site .gfc-model-price-amount {
+  font-weight: 700 !important;
+}
+.gfc-site .gfc-tier-price span,
+.gfc-site .gfc-model-price-amount span {
+  font-weight: 500 !important;
+}
+/* Ensure editorial heading typography scales cleanly on compact mobile screens. */
+@media (max-width: 640px) {
+  .gfc-site .gfc-main-shell section:first-of-type h1 {
+    font-size: clamp(1.95rem, 8.2vw, 2.55rem);
+    line-height: 1.04;
+  }
+  .gfc-site h2 {
+    font-size: clamp(1.65rem, 6.4vw, 2.1rem);
+    line-height: 1.08;
+  }
+  .gfc-site .gfc-model-hero-copy h1,
+  .gfc-site .gfc-directory-hero h1,
+  .gfc-site .gfc-pricing-intro h1 {
+    font-size: clamp(2rem, 8.2vw, 2.75rem);
+    line-height: 1.05;
+  }
+}
