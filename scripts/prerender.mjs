@@ -1,9 +1,28 @@
-﻿
 import fs from 'node:fs';
 import path from 'node:path';
 import { createServer } from 'vite';
 
+function normalizeBase(value) {
+  const trimmed = (value ?? '/').trim();
+  if (!trimmed || trimmed === '/') return '/';
+  const withLeading = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+}
+
+function safeDecode(value) {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
+function encodeAssetPath(urlPath) {
+  return encodeURI(urlPath);
+}
+
 const projectRoot = process.cwd();
+const base = normalizeBase(process.env.VITE_BASE_PATH);
 const distDir = path.join(projectRoot, 'dist');
 const sitemapPath = path.join(projectRoot, 'public', 'sitemap.xml');
 const templatePath = path.join(distDir, 'index.html');
@@ -37,27 +56,82 @@ const manifest = JSON.parse(
   fs.readFileSync(manifestPath, 'utf8')
 );
 
-const assetMap = new Map();
+const sourceToAsset = new Map();
 
 for (const [key, value] of Object.entries(manifest)) {
   if (value.file) {
-    assetMap.set(
-      `/${key.replace(/^\/+/, '')}`,
-      `/${value.file.replace(/^\/+/, '')}`
-    );
+    const cleanKey = key.replace(/^\/+/, '');
+    const outputFile = value.file.replace(/^\/+/, '');
+    sourceToAsset.set(cleanKey, `${base}${outputFile}`);
   }
 }
 
-function fixImagePaths(html) {
-  for (const [source, output] of assetMap) {
-    html = html.split(source).join(output);
+function stripBasePrefix(urlPath) {
+  if (base !== '/' && urlPath.startsWith(base)) {
+    return urlPath.slice(base.length);
+  }
+  return urlPath.replace(/^\/+/, '');
+}
+
+const unresolvedRefs = new Map();
+
+function resolveSrcAsset(rawUrl) {
+  const [pathPart, queryPart] = rawUrl.split(/(?=[?#])/);
+  const withoutBase = stripBasePrefix(pathPart);
+  const decoded = safeDecode(withoutBase);
+  const mapped = sourceToAsset.get(decoded) || sourceToAsset.get(withoutBase);
+  if (!mapped) return null;
+  return `${encodeAssetPath(mapped)}${queryPart || ''}`;
+}
+
+function fixImagePaths(html, route) {
+  // 1. Rewrite src="...", poster="...", href="..." attributes pointing at /src/
+  let rewritten = html.replace(
+    /(\b(?:src|poster|href)=["'])([^"']*)(["'])/gi,
+    (match, prefix, attrValue, suffix) => {
+      if (!attrValue.includes('/src/')) return match;
+      const resolved = resolveSrcAsset(attrValue);
+      if (!resolved) {
+        if (!unresolvedRefs.has(attrValue)) {
+          unresolvedRefs.set(attrValue, route);
+        }
+        return match;
+      }
+      return `${prefix}${resolved}${suffix}`;
+    }
+  );
+
+  // 2. Rewrite CSS url(...) references (e.g. inline style="background-image:url(/src/images/Mechanic22.jpg)")
+  rewritten = rewritten.replace(
+    /(url\(\s*(?:&quot;|&#x27;|&#39;|"|')?)([^"'&)]*\/src\/[^"'&)]*)((?:&quot;|&#x27;|&#39;|"|')?\s*\))/gi,
+    (match, prefix, rawUrl, suffix) => {
+      const resolved = resolveSrcAsset(rawUrl.trim());
+      if (!resolved) {
+        if (!unresolvedRefs.has(rawUrl.trim())) {
+          unresolvedRefs.set(rawUrl.trim(), route);
+        }
+        return match;
+      }
+      return `${prefix}${resolved}${suffix}`;
+    }
+  );
+
+  // Guard against any other /src/ asset URL remaining in prerendered HTML (e.g. srcset or data attributes)
+  const leftoverMatches = rewritten.match(/\/src\/[^"' >)]+/g);
+  if (leftoverMatches) {
+    for (const ref of leftoverMatches) {
+      if (!unresolvedRefs.has(ref)) {
+        unresolvedRefs.set(ref, route);
+      }
+    }
   }
 
-  return html;
+  return rewritten;
 }
 
 const vite = await createServer({
   configFile: path.join(projectRoot, 'vite.config.ts'),
+  base,
   server: { middlewareMode: true },
   appType: 'custom',
 });
@@ -74,7 +148,7 @@ try {
   const serverEntry = await vite.ssrLoadModule('/src/entry-server.tsx');
 
   if (typeof serverEntry.render !== 'function') {
-    throw new Error('render(url) is missing from entry-server.tsx');
+    throw new Error('render(url, base) is missing from entry-server.tsx');
   }
 
   const template = fs.readFileSync(templatePath, 'utf8');
@@ -82,9 +156,11 @@ try {
   let completed = 0;
 
   for (const route of uniqueRoutes) {
-    if (completed === 0 || (completed + 1) % 250 === 0) console.log(`Prerendering ${completed + 1}/${uniqueRoutes.length}: ${route}`);
+    if (completed === 0 || (completed + 1) % 250 === 0) {
+      console.log(`Prerendering ${completed + 1}/${uniqueRoutes.length}: ${route}`);
+    }
 
-    const result = serverEntry.render(route);
+    const result = serverEntry.render(route, base);
 
     if (!result || typeof result.html !== 'string') {
       throw new Error(`Rendering failed for ${route}`);
@@ -109,7 +185,7 @@ try {
       throw new Error(`SEO head is empty for ${route}`);
     }
 
-    let renderedApp = fixImagePaths(result.html);
+    const renderedApp = fixImagePaths(result.html, route);
     let html = template
       .replace(/<title\b[^>]*>[\s\S]*?<\/title>/i, '')
       .replace(
@@ -141,7 +217,25 @@ try {
     completed++;
   }
 
-  console.log(`Successfully prerendered ${completed} routes.`);
+  if (unresolvedRefs.size > 0) {
+    const details = [...unresolvedRefs.entries()]
+      .map(([ref, route]) => `- ${ref} (first seen on ${route})`)
+      .join('\n');
+    throw new Error(
+      `Prerender aborted: ${unresolvedRefs.size} unresolved /src/ asset reference(s) remain:\n${details}`
+    );
+  }
+
+  // Ensure GitHub Pages serves static files directly without Jekyll processing.
+  fs.writeFileSync(path.join(distDir, '.nojekyll'), '', 'utf8');
+
+  // For subpath builds (e.g. GitHub Pages), emit a clean SPA shell as 404.html
+  // so client-side navigation/unknown URLs boot the React app cleanly.
+  if (base !== '/') {
+    fs.writeFileSync(path.join(distDir, '404.html'), template, 'utf8');
+  }
+
+  console.log(`Successfully prerendered ${completed} routes (base: ${base}, unresolved /src/ refs: 0).`);
 } finally {
   await vite.close();
 }

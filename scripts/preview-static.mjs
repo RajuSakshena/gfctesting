@@ -1,4 +1,4 @@
-﻿import http from 'node:http';
+import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,17 +15,38 @@ const mimeTypes = new Map([
   ['.woff2', 'font/woff2'], ['.ttf', 'font/ttf'], ['.map', 'application/json; charset=utf-8'],
 ]);
 
+const baseArgumentIndex = process.argv.indexOf('--base');
+const rawBase = baseArgumentIndex >= 0 ? process.argv[baseArgumentIndex + 1] : (process.env.VITE_BASE_PATH || '/');
+const normalizedBase = (() => {
+  const trimmed = (rawBase || '/').trim();
+  if (!trimmed || trimmed === '/') return '/';
+  const withLeading = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  return withLeading.replace(/\/+$/, '');
+})();
+
 function resolveFile(urlPath) {
   let decodedPath;
   try { decodedPath = decodeURIComponent(urlPath); } catch { return null; }
-  const relative = decodedPath.replace(/^[/\\]+/, '');
+
+  let scopedPath = decodedPath;
+  if (normalizedBase !== '/') {
+    if (decodedPath === normalizedBase) {
+      scopedPath = '/';
+    } else if (decodedPath.startsWith(`${normalizedBase}/`)) {
+      scopedPath = decodedPath.slice(normalizedBase.length);
+    } else {
+      return null;
+    }
+  }
+
+  const relative = scopedPath.replace(/^[/\\]+/, '');
   const base = path.resolve(distRoot, relative || '.');
   if (base !== distRoot && !base.startsWith(`${distRoot}${path.sep}`)) return null;
 
   let candidate = base;
   if (fs.existsSync(candidate) && fs.statSync(candidate).isDirectory()) {
     candidate = path.join(candidate, 'index.html');
-  } else if (!path.extname(decodedPath)) {
+  } else if (!path.extname(scopedPath)) {
     candidate = path.join(candidate, 'index.html');
   }
 
@@ -45,6 +66,17 @@ const server = http.createServer((request, response) => {
 
   const file = resolveFile(url.pathname);
   if (!file) {
+    const fallback404 = path.join(distRoot, '404.html');
+    if (fs.existsSync(fallback404)) {
+      const stat = fs.statSync(fallback404);
+      response.writeHead(404, {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Content-Length': stat.size,
+        'X-Content-Type-Options': 'nosniff',
+      });
+      if (request.method === 'HEAD') response.end(); else fs.createReadStream(fallback404).pipe(response);
+      return;
+    }
     const body = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>404 Not Found | Garage Fix Care</title></head><body><main><h1>404 — Page not found</h1><p>The requested page is not in the local prerendered route inventory.</p></main></body></html>';
     response.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Length': Buffer.byteLength(body) });
     if (request.method === 'HEAD') response.end(); else response.end(body);
@@ -63,4 +95,5 @@ const server = http.createServer((request, response) => {
 const portArgumentIndex = process.argv.indexOf('--port');
 const port = Number(process.env.PORT || (portArgumentIndex >= 0 ? process.argv[portArgumentIndex + 1] : 4173));
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error(`Invalid preview port: ${port}`);
-server.listen(port, '0.0.0.0', () => console.log(`Garage Fix Care static preview: http://localhost:${port}`));
+const displayUrl = normalizedBase === '/' ? `http://localhost:${port}` : `http://localhost:${port}${normalizedBase}/`;
+server.listen(port, '0.0.0.0', () => console.log(`Garage Fix Care static preview: ${displayUrl}`));

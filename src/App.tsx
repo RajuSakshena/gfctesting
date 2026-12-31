@@ -173,7 +173,11 @@ export function AppRoutes() {
 }
 
 function App() {
-  return <Router><AppRoutes /></Router>;
+  const basename = import.meta.env.BASE_URL === '/'
+    ? undefined
+    : import.meta.env.BASE_URL.replace(/\/+$/, '');
+
+  return <Router basename={basename}><AppRoutes /></Router>;
 }
 
 export default App;

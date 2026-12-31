@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
@@ -10,12 +9,16 @@ type HelmetContext = NonNullable<
   React.ComponentProps<typeof HelmetProvider>['context']
 >;
 
-export function render(url: string) {
+export function render(url: string, base = '/') {
   const helmetContext = {} as HelmetContext;
+  const normalizedBase = base === '/' ? '' : base.replace(/\/+$/, '');
+  const initialEntry = normalizedBase
+    ? `${normalizedBase}${url === '/' ? '/' : url}`
+    : url;
 
   const app = (
     <HelmetProvider context={helmetContext}>
-      <MemoryRouter initialEntries={[url]}>
+      <MemoryRouter basename={normalizedBase || undefined} initialEntries={[initialEntry]}>
         <AppRoutes />
       </MemoryRouter>
     </HelmetProvider>
