@@ -1,0 +1,592 @@
+[
+    {
+        "slug":  "noida",
+        "name":  "Noida",
+        "path":  "/best-bike-service-noida",
+        "component":  "BestBikeServiceNoida",
+        "areas":  [
+                      "Sector 62",
+                      "Sector 18",
+                      "Sector 15",
+                      "Sector 16",
+                      "Sector 27",
+                      "Sector 37",
+                      "Sector 50",
+                      "Sector 51",
+                      "Sector 52",
+                      "Sector 61",
+                      "Sector 63",
+                      "Sector 76",
+                      "Sector 78",
+                      "Sector 104",
+                      "Sector 137",
+                      "Noida Extension"
+                  ]
+    },
+    {
+        "slug":  "delhi",
+        "name":  "Delhi",
+        "path":  "/best-bike-service-delhi",
+        "component":  "BestBikeServiceDelhi",
+        "areas":  [
+                      "South Delhi",
+                      "North Delhi",
+                      "East Delhi",
+                      "West Delhi",
+                      "Dwarka",
+                      "Rohini",
+                      "Laxmi Nagar",
+                      "Saket"
+                  ]
+    },
+    {
+        "slug":  "gurgaon",
+        "name":  "Gurgaon",
+        "path":  "/best-bike-service-gurgaon",
+        "component":  "BestBikeServiceGurgaon",
+        "areas":  [
+                      "Gurgaon",
+                      "DLF Phase 1",
+                      "DLF Phase 2",
+                      "Golf Course Road",
+                      "Sohna Road",
+                      "Cyber City"
+                  ]
+    },
+    {
+        "slug":  "ghaziabad",
+        "name":  "Ghaziabad",
+        "path":  "/best-bike-service-ghaziabad",
+        "component":  "BestBikeServiceGhaziabad",
+        "areas":  [
+                      "Ghaziabad",
+                      "Indirapuram",
+                      "Vaishali",
+                      "Raj Nagar Extension",
+                      "Vasundhara",
+                      "Kaushambi"
+                  ]
+    },
+    {
+        "slug":  "dwarka",
+        "name":  "Dwarka",
+        "path":  "/best-bike-service-dwarka",
+        "component":  "BestBikeServiceDwarka",
+        "areas":  [
+                      "Dwarka",
+                      "Dwarka Sector 10",
+                      "Dwarka Sector 12",
+                      "Dwarka Sector 21",
+                      "Dwarka Mor",
+                      "Dwarka Expressway"
+                  ]
+    },
+    {
+        "slug":  "greater-kailash",
+        "name":  "Greater Kailash",
+        "path":  "/best-bike-service-greater-kailash",
+        "component":  "BestBikeServiceGreaterKailash",
+        "areas":  [
+                      "Greater Kailash",
+                      "GK-1",
+                      "GK-2",
+                      "Kailash Colony",
+                      "CR Park",
+                      "Nehru Place"
+                  ]
+    },
+    {
+        "slug":  "defence-colony",
+        "name":  "Defence Colony",
+        "path":  "/best-bike-service-defence-colony",
+        "component":  "BestBikeServiceDefenceColony",
+        "areas":  [
+                      "Defence Colony",
+                      "Lajpat Nagar",
+                      "South Extension",
+                      "Jangpura",
+                      "Andrews Ganj",
+                      "Moolchand"
+                  ]
+    },
+    {
+        "slug":  "hauz-khas",
+        "name":  "Hauz Khas",
+        "path":  "/best-bike-service-hauz-khas",
+        "component":  "BestBikeServiceHauzKhas",
+        "areas":  [
+                      "Hauz Khas",
+                      "Hauz Khas Village",
+                      "Safdarjung Enclave",
+                      "Gulmohar Park",
+                      "South Delhi",
+                      "IIT Delhi"
+                  ]
+    },
+    {
+        "slug":  "saket",
+        "name":  "Saket",
+        "path":  "/best-bike-service-saket",
+        "component":  "BestBikeServiceSaket",
+        "areas":  [
+                      "Saket",
+                      "South Delhi",
+                      "Select Citywalk",
+                      "DLF Avenue",
+                      "Pushp Vihar",
+                      "Malviya Nagar"
+                  ]
+    },
+    {
+        "slug":  "connaught-place",
+        "name":  "Connaught Place",
+        "path":  "/best-bike-service-connaught-place",
+        "component":  "BestBikeServiceConnaughtPlace",
+        "areas":  [
+                      "Connaught Place",
+                      "Rajiv Chowk",
+                      "Janpath",
+                      "Barakhamba Road",
+                      "Minto Road",
+                      "Palika Bazaar"
+                  ]
+    },
+    {
+        "slug":  "uttam-nagar",
+        "name":  "Uttam Nagar",
+        "path":  "/best-bike-service-uttam-nagar",
+        "component":  "BestBikeServiceUttamNagar",
+        "areas":  [
+                      "Uttam Nagar",
+                      "Uttam Nagar West",
+                      "Nawada",
+                      "Mohan Garden",
+                      "Janakpuri",
+                      "Dwarka Mor"
+                  ]
+    },
+    {
+        "slug":  "new-delhi",
+        "name":  "New Delhi",
+        "path":  "/best-bike-service-new-delhi",
+        "component":  "BestBikeServiceNewDelhi",
+        "areas":  [
+                      "New Delhi",
+                      "India Gate",
+                      "Connaught Place",
+                      "Mandi House",
+                      "ITO",
+                      "Pragati Maidan",
+                      "Central Delhi"
+                  ]
+    },
+    {
+        "slug":  "chanakyapuri",
+        "name":  "Chanakyapuri",
+        "path":  "/best-bike-service-chanakyapuri",
+        "component":  "BestBikeServiceChanakyapuri",
+        "areas":  [
+                      "Chanakyapuri",
+                      "Diplomatic Enclave",
+                      "Nehru Park",
+                      "Vinay Marg",
+                      "Shanti Path",
+                      "Safdarjung"
+                  ]
+    },
+    {
+        "slug":  "paharganj",
+        "name":  "Paharganj",
+        "path":  "/best-bike-service-paharganj",
+        "component":  "BestBikeServicePaharganj",
+        "areas":  [
+                      "Paharganj",
+                      "Chuna Mandi",
+                      "Sadar Bazaar",
+                      "Karol Bagh",
+                      "New Delhi Railway Station",
+                      "Ajmeri Gate"
+                  ]
+    },
+    {
+        "slug":  "palam",
+        "name":  "Palam",
+        "path":  "/best-bike-service-palam",
+        "component":  "BestBikeServicePalam",
+        "areas":  [
+                      "Palam",
+                      "Palam Colony",
+                      "Dwarka",
+                      "Raj Nagar",
+                      "Dashrath Puri",
+                      "Manglapuri"
+                  ]
+    },
+    {
+        "slug":  "delhi-cantt",
+        "name":  "Delhi Cantt",
+        "path":  "/best-bike-service-delhi-cantt",
+        "component":  "BestBikeServiceDelhiCantt",
+        "areas":  [
+                      "Delhi Cantt",
+                      "Brar Square",
+                      "Kirby Place",
+                      "Dhaula Kuan",
+                      "Naraina",
+                      "Sadar Bazaar"
+                  ]
+    },
+    {
+        "slug":  "udyog-vihar",
+        "name":  "Udyog Vihar",
+        "path":  "/best-bike-service-udyog-vihar",
+        "component":  "BestBikeServiceUdyogVihar",
+        "areas":  [
+                      "Udyog Vihar",
+                      "Cyber City",
+                      "NH-48",
+                      "Ambience Mall",
+                      "Kapashera Border",
+                      "Dundahera"
+                  ]
+    },
+    {
+        "slug":  "sushant-lok-phase-1",
+        "name":  "Sushant Lok Phase 1",
+        "path":  "/best-bike-service-sushant-lok-phase-1",
+        "component":  "BestBikeServiceSushantLokPhase1",
+        "areas":  [
+                      "Sushant Lok",
+                      "HUDA City Centre",
+                      "Galleria Market",
+                      "Golf Course Road",
+                      "MG Road",
+                      "DLF Phase 4"
+                  ]
+    },
+    {
+        "slug":  "sector-56-gurugram",
+        "name":  "Sector 56 Gurugram",
+        "path":  "/best-bike-service-sector-56-gurugram",
+        "component":  "BestBikeServiceSector56Gurugram",
+        "areas":  [
+                      "Gurugram",
+                      "Golf Course Road",
+                      "MG Road",
+                      "DLF",
+                      "Sushant Lok",
+                      "Cyber City"
+                  ]
+    },
+    {
+        "slug":  "sikanderpur-ghosi",
+        "name":  "Sikanderpur Ghosi",
+        "path":  "/best-bike-service-sikanderpur-ghosi",
+        "component":  "BestBikeServiceSikanderpurGhosi",
+        "areas":  [
+                      "Sikanderpur Ghosi",
+                      "Sikanderpur Metro",
+                      "MG Road",
+                      "Cyber Hub",
+                      "DLF Phase 2",
+                      "IFFCO Chowk"
+                  ]
+    },
+    {
+        "slug":  "indirapuram",
+        "name":  "Indirapuram",
+        "path":  "/best-bike-service-indirapuram",
+        "component":  "BestBikeServiceIndirapuram",
+        "areas":  [
+                      "Indirapuram",
+                      "Shipra Suncity",
+                      "Ahinsa Khand",
+                      "Gyan Khand",
+                      "Vaibhav Khand",
+                      "Aditya Mall",
+                      "Kala Pathar Road",
+                      "CISF Road",
+                      "NH-24"
+                  ]
+    },
+    {
+        "slug":  "vaishali",
+        "name":  "Vaishali",
+        "path":  "/best-bike-service-vaishali",
+        "component":  "BestBikeServiceVaishali",
+        "areas":  [
+                      "Vaishali",
+                      "Ghaziabad",
+                      "Kaushambi",
+                      "Anand Vihar",
+                      "Indirapuram",
+                      "Noida"
+                  ]
+    },
+    {
+        "slug":  "greater-noida-west",
+        "name":  "Greater Noida West",
+        "path":  "/best-bike-service-greater-noida-west",
+        "component":  "BestBikeServiceGreaterNoidaWest",
+        "areas":  [
+                      "Greater Noida West",
+                      "Gaur City",
+                      "Cherry County",
+                      "Ace City",
+                      "Noida Extension",
+                      "Techzone 4"
+                  ]
+    },
+    {
+        "slug":  "burari",
+        "name":  "Burari",
+        "path":  "/best-bike-service-burari",
+        "component":  "BestBikeServiceBurari",
+        "areas":  [
+                      "Burari",
+                      "Sant Nagar",
+                      "Kaushik Enclave",
+                      "Nathupura",
+                      "Wazirabad",
+                      "Mukundpur"
+                  ]
+    },
+    {
+        "slug":  "chhatarpur",
+        "name":  "Chhatarpur",
+        "path":  "/best-bike-service-chhatarpur",
+        "component":  "BestBikeServiceChhatarpur",
+        "areas":  [
+                      "Chhatarpur",
+                      "Chhatarpur Extension",
+                      "Sultanpur",
+                      "Gadaipur",
+                      "Mehrauli",
+                      "Vasant Kunj"
+                  ]
+    },
+    {
+        "slug":  "karol-bagh",
+        "name":  "Karol Bagh",
+        "path":  "/best-bike-service-karol-bagh",
+        "component":  "BestBikeServiceKarolBagh",
+        "areas":  [
+                      "Karol Bagh",
+                      "Ajmal Khan Road",
+                      "Pusa Road",
+                      "Rajendra Place",
+                      "Patel Nagar",
+                      "Jhandewalan"
+                  ]
+    },
+    {
+        "slug":  "kashmere-gate",
+        "name":  "Kashmere Gate",
+        "path":  "/best-bike-service-kashmere-gate",
+        "component":  "BestBikeServiceKashmereGate",
+        "areas":  [
+                      "Kashmere Gate",
+                      "ISBT",
+                      "Mori Gate",
+                      "Civil Lines",
+                      "Tis Hazari",
+                      "Chandni Chowk"
+                  ]
+    },
+    {
+        "slug":  "lajpat-nagar",
+        "name":  "Lajpat Nagar",
+        "path":  "/best-bike-service-lajpat-nagar",
+        "component":  "BestBikeServiceLajpatNagar",
+        "areas":  [
+                      "Lajpat Nagar",
+                      "Central Market",
+                      "Amar Colony",
+                      "Defence Colony",
+                      "Greater Kailash",
+                      "South Extension"
+                  ]
+    },
+    {
+        "slug":  "mahipalpur",
+        "name":  "Mahipalpur",
+        "path":  "/best-bike-service-mahipalpur",
+        "component":  "BestBikeServiceMahipalpur",
+        "areas":  [
+                      "Mahipalpur",
+                      "Mahipalpur Extension",
+                      "Rangpuri",
+                      "Vasant Kunj",
+                      "Shankar Vihar",
+                      "Delhi Aerocity"
+                  ]
+    },
+    {
+        "slug":  "malviya-nagar",
+        "name":  "Malviya Nagar",
+        "path":  "/best-bike-service-malviya-nagar",
+        "component":  "BestBikeServiceMalviyaNagar",
+        "areas":  [
+                      "Malviya Nagar",
+                      "Saket",
+                      "Hauz Khas",
+                      "Shivalik",
+                      "Sheikh Sarai",
+                      "Panchsheel Park"
+                  ]
+    },
+    {
+        "slug":  "mandi-house",
+        "name":  "Mandi House",
+        "path":  "/best-bike-service-mandi-house",
+        "component":  "BestBikeServiceMandiHouse",
+        "areas":  [
+                      "Mandi House",
+                      "Bengali Market",
+                      "Connaught Place",
+                      "Barakhamba Road",
+                      "ITO",
+                      "India Gate"
+                  ]
+    },
+    {
+        "slug":  "nsp",
+        "name":  "NSP",
+        "path":  "/best-bike-service-nsp",
+        "component":  "BestBikeServiceNSP",
+        "areas":  [
+                      "Netaji Subhash Place",
+                      "NSP",
+                      "Pitampura",
+                      "Shakurpur",
+                      "Wazirpur",
+                      "Shalimar Bagh"
+                  ]
+    },
+    {
+        "slug":  "new-friends-colony",
+        "name":  "New Friends Colony",
+        "path":  "/best-bike-service-new-friends-colony",
+        "component":  "BestBikeServiceNewFriendsColony",
+        "areas":  [
+                      "New Friends Colony",
+                      "Friends Colony East",
+                      "Maharani Bagh",
+                      "Ashram",
+                      "Okhla",
+                      "Jamia Nagar"
+                  ]
+    },
+    {
+        "slug":  "panchsheel-park",
+        "name":  "Panchsheel Park",
+        "path":  "/best-bike-service-panchsheel-park",
+        "component":  "BestBikeServicePanchsheelPark",
+        "areas":  [
+                      "Panchsheel Park",
+                      "Panchsheel Enclave",
+                      "Malviya Nagar",
+                      "Hauz Khas",
+                      "Greater Kailash",
+                      "Saket"
+                  ]
+    },
+    {
+        "slug":  "pitampura",
+        "name":  "Pitampura",
+        "path":  "/best-bike-service-pitampura",
+        "component":  "BestBikeServicePitampura",
+        "areas":  [
+                      "Pitampura",
+                      "Maurya Enclave",
+                      "Kohat Enclave",
+                      "Netaji Subhash Place",
+                      "Rohini",
+                      "Shalimar Bagh"
+                  ]
+    },
+    {
+        "slug":  "rama-krishna-puram",
+        "name":  "Rama Krishna Puram",
+        "path":  "/best-bike-service-rama-krishna-puram",
+        "component":  "BestBikeServiceRamaKrishnaPuram",
+        "areas":  [
+                      "R.K. Puram",
+                      "Munirka",
+                      "Vasant Vihar",
+                      "Moti Bagh",
+                      "Dhaula Kuan",
+                      "Safdarjung Enclave"
+                  ]
+    },
+    {
+        "slug":  "rohini",
+        "name":  "Rohini",
+        "path":  "/best-bike-service-rohini",
+        "component":  "BestBikeServiceRohini",
+        "areas":  [
+                      "Rohini",
+                      "Prashant Vihar",
+                      "Rithala",
+                      "Pitampura",
+                      "Pooth Kalan",
+                      "Budh Vihar"
+                  ]
+    },
+    {
+        "slug":  "sarojini-nagar",
+        "name":  "Sarojini Nagar",
+        "path":  "/best-bike-service-sarojini-nagar",
+        "component":  "BestBikeServiceSarojiniNagar",
+        "areas":  [
+                      "Sarojini Nagar",
+                      "Netaji Nagar",
+                      "INA Colony",
+                      "Safdarjung Enclave",
+                      "Moti Bagh",
+                      "Dhaula Kuan"
+                  ]
+    },
+    {
+        "slug":  "vasant-vihar",
+        "name":  "Vasant Vihar",
+        "path":  "/best-bike-service-vasant-vihar",
+        "component":  "BestBikeServiceVasantVihar",
+        "areas":  [
+                      "Vasant Vihar",
+                      "Munirka",
+                      "Basant Lok",
+                      "R.K. Puram",
+                      "Safdarjung Enclave",
+                      "Dhaula Kuan"
+                  ]
+    },
+    {
+        "slug":  "dhaula-kuan",
+        "name":  "Dhaula Kuan",
+        "path":  "/best-bike-service-dhaula-kuan",
+        "component":  "BestBikeServiceDhaulaKuan",
+        "areas":  [
+                      "Dhaula Kuan",
+                      "Moti Bagh",
+                      "R.K. Puram",
+                      "Vasant Vihar",
+                      "Naraina",
+                      "Chanakyapuri"
+                  ]
+    },
+    {
+        "slug":  "moti-bagh",
+        "name":  "Moti Bagh",
+        "path":  "/best-bike-service-moti-bagh",
+        "component":  "BestBikeServiceMotiBagh",
+        "areas":  [
+                      "Moti Bagh",
+                      "Nanakpura",
+                      "R.K. Puram",
+                      "Shanti Niketan",
+                      "Dhaula Kuan",
+                      "Vasant Vihar"
+                  ]
+    }
+]

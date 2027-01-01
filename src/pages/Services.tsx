@@ -1,50 +1,79 @@
 import React, { useState } from "react";
 import SEOHelmet from "../components/SEOHelmet";
+import { openWhatsAppBooking } from "../utils/whatsapp";
 
 const Services = () => {
   const [phoneNumber, setPhoneNumber] = useState('');
 
-  const handleBooking = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault(); 
-
-    if (!phoneNumber) {
-      alert("Please enter your phone number to book a service.");
+  const handleBooking = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const cleanedPhone = phoneNumber.replace(/\D/g, '');
+    if (cleanedPhone.length !== 10) {
+      alert("Please enter a valid 10-digit mobile number.");
       return;
     }
-
-    try {
-      const response = await fetch("http://localhost:3001/api/join-us", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ phoneNumber }),
-      });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        alert(data.message);
-        setPhoneNumber('');
-      } else {
-        alert(`Booking failed: ${data.message}`);
-      }
-    } catch (error) {
-      console.error("Error submitting booking:", error);
-      alert("An error occurred. Please try again later.");
-    }
+    openWhatsAppBooking({ serviceType: "Service enquiry", phoneNumber: cleanedPhone });
+    setPhoneNumber('');
   };
 
   return (
     <>
       <SEOHelmet
-        title="Our Services - Mobile Auto Repair & Maintenance | GarageFixCare"
-        description="Complete mobile automotive services including oil changes, brake repair, diagnostics, and more. Professional mechanics come to your location with quality parts and tools."
+        title="Bike & Car Repair Services in Delhi NCR | Garage Fix Care"
+        description="Doorstep bike and car repair across Noida, Delhi, Gurgaon and Ghaziabad. Oil change, engine repair, battery replacement and more by certified mechanics."
+        keywords="bike repair services, car repair services, doorstep bike service, doorstep car service, engine repair, battery replacement, oil change, mechanic near me noida delhi gurgaon ghaziabad"
+        canonical="https://www.garagefixcare.in/services"
+        robots="index, follow"
+        og={{
+          title: "Bike & Car Repair Services in Delhi NCR | Garage Fix Care",
+          description: "Doorstep bike and car repair across Noida, Delhi, Gurgaon and Ghaziabad. Oil change, engine repair, battery replacement and more.",
+          url: "https://www.garagefixcare.in/services",
+          image: "https://www.garagefixcare.in/og-banner.png",
+          imageAlt: "Doorstep bike and car repair services by Garage Fix Care",
+          type: "website",
+        }}
+        twitter={{
+          title: "Bike & Car Repair Services in Delhi NCR | Garage Fix Care",
+          description: "Doorstep bike and car repair across Noida, Delhi, Gurgaon and Ghaziabad, delivered by certified mechanics.",
+          image: "https://www.garagefixcare.in/og-banner.png",
+          imageAlt: "Full list of doorstep bike and car services",
+        }}
+        structuredData={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "name": "Doorstep Bike & Car Repair Services",
+            "provider": { "@type": "LocalBusiness", "name": "Garage Fix Care" },
+            "areaServed": ["Noida", "Delhi", "Gurugram", "Ghaziabad", "Greater Noida"],
+            "description": "Complete list of doorstep bike and car services offered by Garage Fix Care, including regular servicing, breakdown assistance, engine diagnostics, battery replacement, tyre replacement and oil change.",
+            "url": "https://www.garagefixcare.in/services",
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Garage Fix Care Services",
+              "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Regular Servicing" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Breakdown Assistance" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Engine Diagnostics" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Battery Replacement" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tire and Tube Replacement" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Oil Change" } }
+              ]
+            }
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.garagefixcare.in/" },
+              { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.garagefixcare.in/services" }
+            ]
+          }
+        ]}
       />
 
       <div className="min-h-screen">
         {/* Hero Section */}
-        <main className="bg-slate-900 pt-[60px] sm:pt-[90px] lg:pt-[120px]">
+        <main className="bg-slate-900 pt-[56px]">
           <section className="bg-slate-900 text-white py-12">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center">
@@ -65,10 +94,10 @@ const Services = () => {
         <div className="bg-slate-800 text-white py-12 sm:py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-center">
             <div>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-snug mb-4 sm:mb-6">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-snug mb-4 sm:mb-6">
                 Bike <span className="text-brandRed">Service</span> &{" "}
                 <span className="text-brandRed">Repair</span> at Your Doorstep
-              </h1>
+              </h2>
               <p className="text-base sm:text-lg text-sky-100 mb-6 sm:mb-8">
                 Book Expert Mechanic to Fix your Bike at Your Home
               </p>
@@ -100,8 +129,11 @@ const Services = () => {
                   Bike Service At Home
                 </h2>
                 <input
-                  type="text"
-                  placeholder="Phone Number*"
+                  type="tel"
+                  inputMode="numeric"
+                  maxLength={10}
+                  required
+                  placeholder="10-digit Phone Number*"
                   className="w-full border rounded-md px-4 py-2 mb-4 sm:mb-6 text-base sm:text-lg focus:outline-none focus:ring-2 focus:ring-brandRed"
                   value={phoneNumber}
                   onChange={(e) => setPhoneNumber(e.target.value)}
@@ -110,7 +142,7 @@ const Services = () => {
                   type="submit"
                   className="w-full bg-brandRed hover:bg-red-400 text-white py-2.5 sm:py-3 rounded-md font-semibold text-base sm:text-lg transition mb-6"
                 >
-                  Book Now
+                  Continue on WhatsApp
                 </button>
               </form>
 

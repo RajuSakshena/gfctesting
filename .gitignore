@@ -56,3 +56,6 @@ Thumbs.db
 .bolt/
 node_modules
 
+*.tsbuildinfo
+.env.*
+!.env.example

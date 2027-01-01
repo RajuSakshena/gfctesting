@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaWhatsapp } from "react-icons/fa";
 
 import SEOHelmet from '../components/SEOHelmet';
+import { openWhatsAppBooking } from '../utils/whatsapp';
 import mechanicImg from '../images/Mechanic22.jpg'; // ✅ Background image
 import Bajaj from "../images/Bajaj.png";
 import Hero from "../images/Hero.png";
@@ -66,13 +67,49 @@ const BookService = () => {
   return (
     <>
       <SEOHelmet 
-        title="Book Service - Schedule Mobile Auto Repair | GarageFixCare"
-        description="Book professional mobile auto repair service online. Choose your preferred time and location for oil changes, brake service, diagnostics, and more."
+        title="Book a Bike or Car Service Online | Garage Fix Care"
+        description="Book doorstep bike and car service online in Noida, Delhi, Gurgaon and Ghaziabad. Pick your time and vehicle — a certified mechanic comes to you."
+        keywords="book bike service, book car service, schedule doorstep repair, online booking garage fix care, bike service appointment, car service appointment"
+        canonical="https://www.garagefixcare.in/book"
+        robots="index, follow"
+        og={{
+          title: "Book a Bike or Car Service Online | Garage Fix Care",
+          description: "Schedule doorstep bike and car repair online — pick your vehicle and time, and a certified mechanic comes to you.",
+          url: "https://www.garagefixcare.in/book",
+          image: "https://www.garagefixcare.in/og-banner.png",
+          imageAlt: "Book doorstep bike and car service online with Garage Fix Care",
+          type: "website",
+        }}
+        twitter={{
+          title: "Book a Bike or Car Service Online | Garage Fix Care",
+          description: "Schedule doorstep bike and car repair online across Noida, Delhi, Gurgaon and Ghaziabad.",
+          image: "https://www.garagefixcare.in/og-banner.png",
+          imageAlt: "Book a doorstep bike or car service",
+        }}
+        structuredData={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "name": "Book Doorstep Bike & Car Service",
+            "provider": { "@type": "LocalBusiness", "name": "Garage Fix Care" },
+            "areaServed": ["Noida", "Delhi", "Gurugram", "Ghaziabad", "Greater Noida"],
+            "description": "Online booking for doorstep bike and car servicing — oil change, brake service, battery replacement and more.",
+            "url": "https://www.garagefixcare.in/book"
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.garagefixcare.in/" },
+              { "@type": "ListItem", "position": 2, "name": "Book Service", "item": "https://www.garagefixcare.in/book" }
+            ]
+          }
+        ]}
       />
       
       <div className="min-h-screen bg-gray-50">
         {/* Hero Section */}
-       <main className="bg-slate-900 pt-[70px] sm:pt-[100px] lg:pt-[120px]">
+       <main className="bg-slate-900 pt-[56px]">
   {/* Hero / Heading Section */}
   <section className="text-white py-8 sm:py-10">
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -81,8 +118,7 @@ const BookService = () => {
         <span className="text-orange-500">Service</span>
       </h1>
       <p className="text-sm sm:text-base md:text-lg text-white max-w-2xl mx-auto leading-relaxed">
-        Schedule professional automotive service at your convenient location.
-        Our certified mechanics will come to you.
+        Choose your vehicle and brand, then send your booking request directly to our team on WhatsApp.
       </p>
     </div>
   </section>
@@ -152,9 +188,7 @@ const BookService = () => {
 
     {/* Right: Info + Buttons */}
     <div className="text-white text-center md:text-left">
-      <h2 className="text-3xl sm:text-4xl font-bold mb-3 sm:mb-4 border-b-4 border-brandRed inline-block pb-1">
-        Book Service
-      </h2>
+      <h2 className="text-3xl sm:text-4xl font-bold mb-3 sm:mb-4 border-b-4 border-brandRed inline-block pb-1">Book Enquiry</h2>
 
       <p className="text-lg sm:text-2xl mb-3 sm:mb-4">
         <span className="text-brandRed font-bold">Bike</span>{' '}
@@ -165,12 +199,14 @@ const BookService = () => {
         100% Genuine Parts
       </h3>
 
-      <a
-        href="tel:9540553759"
-        className="inline-block mb-4 sm:mb-6 px-5 sm:px-6 py-2 sm:py-3 bg-brandRed hover:bg-red-700 rounded-full font-bold text-sm sm:text-base shadow-md transition"
+      <button
+        type="button"
+        onClick={() => openWhatsAppBooking({ serviceType: "Doorstep two-wheeler service", vehicle: selectedVehicle, vehicleBrand: selectedBrand || "Not selected" })}
+        className="inline-flex items-center gap-2 mb-4 sm:mb-6 px-5 sm:px-6 py-3 bg-green-600 hover:bg-green-700 rounded-full font-bold text-sm sm:text-base shadow-md transition"
       >
-        📞 Book on Call
-      </a>
+        <FaWhatsapp size={20} /> Book
+      </button>
+      <p className="text-sm text-slate-200 mb-4">Your selected vehicle and brand will be added to the WhatsApp message.</p>
 
       {/* App Store Buttons */}
       <div className="flex flex-col sm:flex-row justify-center md:justify-start items-center sm:space-x-4 gap-3 sm:gap-0">
@@ -250,8 +286,7 @@ const BookService = () => {
         <div>
           <h3 className="font-bold text-sm sm:text-base">Location :</h3>
           <p className="text-gray-300 text-sm sm:text-base">
-            3rd Floor, Ocean Complex, 313, <br />
-            Sector 18, Noida, Uttar Pradesh 201301
+            3The Corenthum Tower-1, Block-A, Industrial Area, Sector 62, Noida, UP 201309
           </p>
         </div>
       </div>

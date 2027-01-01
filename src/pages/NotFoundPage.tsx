@@ -1,0 +1,5 @@
+import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import SEOHelmet from '../components/SEOHelmet';
+const NotFoundPage = () => <><SEOHelmet title="Page not found | Garage Fix Care" description="The page could not be found. Browse Garage Fix Care bike, scooty and car service pages." robots="noindex, follow"/><main className="gfc-directory-hero pt-[56px]"><div className="max-w-4xl mx-auto px-4"><p className="gfc-eyebrow">404 · Page not found</p><h1>This service page could not be found</h1><p>Choose a vehicle, browse service information or send a booking enquiry.</p><div className="flex flex-wrap gap-3 mt-6"><Link className="gfc-primary-cta" to="/bike-service">Browse bikes <ArrowRight size={16}/></Link><Link className="gfc-secondary-cta" to="/scooty-service">Browse scooters <ArrowRight size={16}/></Link></div></div></main></>;
+export default NotFoundPage;

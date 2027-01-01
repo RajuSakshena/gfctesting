@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Phone, Mail, MapPin, Clock, Send } from 'lucide-react';
 import SEOHelmet from '../components/SEOHelmet';
+import { openWhatsAppBooking } from '../utils/whatsapp';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -10,9 +11,7 @@ const Contact = () => {
     subject: '',
     message: ''
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
-  const [errorMsg, setErrorMsg] = useState('');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({
@@ -21,46 +20,64 @@ const Contact = () => {
     });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    setErrorMsg('');
-    setShowSuccess(false);
-
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await response.json();
-
-      if (response.ok && data.success) {
-        setShowSuccess(true);
-        setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
-        setTimeout(() => setShowSuccess(false), 5000);
-      } else {
-        setErrorMsg(data.message || 'Failed to send message.');
-      }
-    } catch (error) {
-      console.error('Error submitting form:', error);
-      setErrorMsg('Server error. Please try again later.');
-    } finally {
-      setIsSubmitting(false);
-    }
+    openWhatsAppBooking(formData);
+    setShowSuccess(true);
+    setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
   };
 
   return (
     <>
       <SEOHelmet 
-        title="Contact Us - Get in Touch | GarageOnCall Mobile Auto Service"
-        description="Contact GarageFixCare for mobile auto repair services. Call +919540553759 or send us a message. Available 24/7 for emergency automotive services."
+        title="Contact Garage Fix Care | Doorstep Bike & Car Service"
+        description="Contact Garage Fix Care for doorstep bike and car repair in Noida, Delhi, Gurgaon and Ghaziabad. Call, WhatsApp or send a message — we reply fast."
+        keywords="contact garage fix care, bike mechanic contact, car mechanic contact, doorstep service booking, garage fix care phone number, garage fix care email"
+        canonical="https://www.garagefixcare.in/contact"
+        robots="index, follow"
+        og={{
+          title: "Contact Garage Fix Care | Doorstep Bike & Car Service",
+          description: "Reach Garage Fix Care for doorstep bike and car servicing across Noida, Delhi, Gurgaon and Ghaziabad.",
+          url: "https://www.garagefixcare.in/contact",
+          image: "https://www.garagefixcare.in/og-banner.png",
+          imageAlt: "Contact Garage Fix Care for doorstep bike and car service",
+          type: "website",
+        }}
+        twitter={{
+          title: "Contact Garage Fix Care | Doorstep Bike & Car Service",
+          description: "Call, WhatsApp or message Garage Fix Care for doorstep bike and car repair in Delhi NCR.",
+          image: "https://www.garagefixcare.in/og-banner.png",
+          imageAlt: "Contact Garage Fix Care",
+        }}
+        structuredData={[
+          {
+            "@context": "https://schema.org",
+            "@type": "ContactPage",
+            "name": "Contact Garage Fix Care",
+            "url": "https://www.garagefixcare.in/contact",
+            "about": {
+              "@type": "LocalBusiness",
+              "name": "Garage Fix Care",
+              "telephone": "+919540553759",
+              "email": "garagefixcare@gmail.com",
+              "areaServed": ["Noida", "Delhi", "Gurugram", "Ghaziabad"],
+              "openingHours": "Mo-Su 07:00-23:00"
+            }
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.garagefixcare.in/" },
+              { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://www.garagefixcare.in/contact" }
+            ]
+          }
+        ]}
       />
       
       <div className="min-h-screen">
         {/* Hero Section */}
-        <main className="bg-slate-900 pt-[60px] sm:pt-[90px] lg:pt-[120px]">
+        <main className="bg-slate-900 pt-[56px]">
           <section className="bg-slate-900 text-white py-8 sm:py-12">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center">
@@ -150,14 +167,8 @@ const Contact = () => {
                   {showSuccess && (
                     <div className="mb-4 sm:mb-6 p-3 sm:p-4 bg-green-50 border border-green-200 rounded-lg">
                       <p className="text-green-800 text-sm sm:text-base font-medium">
-                        Thank you! Your message has been sent successfully. We'll get back to you soon.
+                        WhatsApp is opening with your message. Press Send in WhatsApp to contact our team.
                       </p>
-                    </div>
-                  )}
-
-                  {errorMsg && (
-                    <div className="mb-4 sm:mb-6 p-3 sm:p-4 bg-red-50 border border-red-200 rounded-lg">
-                      <p className="text-red-800 text-sm sm:text-base font-medium">{errorMsg}</p>
                     </div>
                   )}
 
@@ -252,20 +263,11 @@ const Contact = () => {
 
                     <button
                       type="submit"
-                      disabled={isSubmitting}
+                      
                       className="w-full bg-orange-600 text-white px-4 sm:px-6 py-3 sm:py-3 rounded-lg font-semibold hover:bg-orange-700 transition flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base"
                     >
-                      {isSubmitting ? (
-                        <>
-                          <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-                          Sending...
-                        </>
-                      ) : (
-                        <>
-                          <Send className="h-5 w-5" />
-                          Send Message
-                        </>
-                      )}
+                      <Send className="h-5 w-5" />
+                      Send via WhatsApp
                     </button>
                   </form>
                 </div>

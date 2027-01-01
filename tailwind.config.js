@@ -3,23 +3,10 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
-      colors: {
-        brandRed: "#e50914",      // Netflix-style red
-        brandRedDark: "#b20710",  // Darker hover shade
-      },
-      // --- MARQUEE ANIMATION ADDITION ---
-      animation: {
-        // This is the utility class you will use in your React component: animate-marquee
-        marquee: 'marquee 60s linear infinite', 
-      },
-      keyframes: {
-        // This defines the actual movement for the marquee animation
-        marquee: {
-          '0%': { transform: 'translateX(0%)' },
-          '100%': { transform: 'translateX(-100%)' },
-        },
-      },
-      // ------------------------------------
+      colors: { brandRed: '#FF7A18', brandRedDark: '#EA580C', brandOrange: '#FF7A18', brandOrangeDark: '#EA580C' },
+      fontFamily: { display: ['var(--font-display)'], body: ['var(--font-body)'], sans: ['var(--font-body)'] },
+      animation: { marquee: 'marquee 20s linear infinite' },
+      keyframes: { marquee: { '0%': { transform: 'translateX(0%)' }, '100%': { transform: 'translateX(-100%)' } } },
     },
   },
   plugins: [],
